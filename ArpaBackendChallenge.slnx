@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ArpaBackendChallenge.Api/ArpaBackendChallenge.Api.csproj" />
+    <Project Path="src/ArpaBackendChallenge.Application/ArpaBackendChallenge.Application.csproj" />
+    <Project Path="src/ArpaBackendChallenge.Domain/ArpaBackendChallenge.Domain.csproj" />
+    <Project Path="src/ArpaBackendChallenge.Infrastructure/ArpaBackendChallenge.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ArpaBackendChallenge.Tests/ArpaBackendChallenge.Tests.csproj" />
+  </Folder>
+</Solution>
