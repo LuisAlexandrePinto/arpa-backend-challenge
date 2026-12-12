@@ -8,18 +8,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ArpaBackendChallenge.Application.Products.Queries;
 
-public record GetProductTypeById(int Id) : IRequest<ProductResponse>; 
-public class GetProductTypeByIdValidator : AbstractValidator<GetProductTypeById>
+public record GetProductById(int Id) : IRequest<ProductResponse>; 
+public class GetProductByIdValidator : AbstractValidator<GetProductById>
 {
-    public GetProductTypeByIdValidator()
+    public GetProductByIdValidator()
     {
         RuleFor(x => x.Id)
             .GreaterThan(0);
     }
 }
-public class GetProductTypeByIdHandler(IApplicationDbContext context) : IRequestHandler<GetProductTypeById, ProductResponse>
+public class GetProductByIdHandler(IApplicationDbContext context) : IRequestHandler<GetProductById, ProductResponse>
 {
-    public async Task<ProductResponse> Handle(GetProductTypeById request, CancellationToken cancellationToken)
+    public async Task<ProductResponse> Handle(GetProductById request, CancellationToken cancellationToken)
     {
         var product = await context.Products
             .AsNoTracking()
