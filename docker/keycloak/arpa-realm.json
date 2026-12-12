@@ -1,0 +1,32 @@
+{
+    "realm": "arpa-realm",
+    "enabled": true,
+    "users": [
+        {
+            "username": "admin",
+            "enabled": true,
+            "emailVerified": true,
+            "firstName": "Admin",
+            "lastName": "User",
+            "email": "admin@arpa.local",
+            "credentials": [
+              {
+                "type":"password",
+                "value": "admin123",
+                "temporary": false
+              }
+            ]
+        }
+    ],
+    "clients" : [
+     {
+      "clientId": "arpa-api",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"]
+     }
+    ]
+}

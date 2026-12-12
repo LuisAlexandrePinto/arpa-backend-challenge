@@ -31,7 +31,7 @@ public class UpdateProductValidator : AbstractValidator<UpdateProduct>
         RuleFor(x => x.Price)
             .GreaterThanOrEqualTo(0);
         RuleFor(x => x.Description)
-            .NotEmpty()            
+            .NotNull()            
             .MaximumLength(2048);
         RuleFor(x => x.Tags)
             .NotNull();

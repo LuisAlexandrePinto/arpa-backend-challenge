@@ -51,7 +51,7 @@ public class Product : AuditableEntitty
         {
             throw new DomainException("Price must be non-negative.");
         }
-        if(string.IsNullOrWhiteSpace(description) || description.Length > 2048)
+        if(description is null || description.Length > 2048)
         {
             throw new DomainException("DescriptionName must be between 1 and 2048 characters.");
         }

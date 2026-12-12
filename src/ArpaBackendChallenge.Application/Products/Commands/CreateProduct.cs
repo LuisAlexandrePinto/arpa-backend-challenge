@@ -28,7 +28,7 @@ public class CreateProductValidator : AbstractValidator<CreateProduct>
         RuleFor(x => x.Price)
             .GreaterThanOrEqualTo(0);
         RuleFor(x => x.Description)
-            .NotEmpty()            
+            .NotNull()            
             .MaximumLength(2048);
         RuleFor(x => x.Tags)
             .NotNull();

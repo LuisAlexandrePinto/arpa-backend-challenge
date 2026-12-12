@@ -39,6 +39,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = !string.IsNullOrWhiteSpace(jwtAuthority),
+            ValidIssuers = [
+                "http://localhost:8080/realms/arpa-realm",
+                "http://keycloak:8080/realms/arpa-realm"
+            ],
             ValidateAudience = !string.IsNullOrWhiteSpace(jwtAudience),
             ValidateLifetime = true,
         };

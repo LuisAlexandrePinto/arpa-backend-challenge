@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace ArpaBackendChallenge.Api.Controllers
 {    
     [ApiController]
-    [Route("api/'products-types")]
+    [Route("api/product-types")]
     [Produces("application/json")]
     public class ProductTypesController(ISender sender) : ControllerBase
     {
@@ -30,7 +30,7 @@ namespace ArpaBackendChallenge.Api.Controllers
         }
         [Authorize]
         [HttpPost]
-        [ProducesResponseType(typeof(ProductTypeResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProductTypeResponse), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<ProductTypeResponse>> Create([FromBody] CreateProductTypeRequest request, CancellationToken cancellationToken)

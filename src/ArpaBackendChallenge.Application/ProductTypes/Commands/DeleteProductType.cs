@@ -34,7 +34,7 @@ public class DeleteProductTypeHandler(IApplicationDbContext context) : IRequestH
                 
         if (productTypeItem.HasProductsConnected)
         {
-            throw new ConflictException("ProductType with id '{request.Id}' cannot be deleted because it has associated products.");            
+            throw new ConflictException($"ProductType with id '{request.Id}' cannot be deleted because it has associated products.");            
         }
         context.ProductTypes.Remove(productTypeItem.ProductType);
         await context.SaveChangesAsync(cancellationToken);
