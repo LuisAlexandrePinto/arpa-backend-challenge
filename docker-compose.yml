@@ -27,7 +27,8 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - ./docker/keycloak:/opt/keycloak/data/import:ro
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts:/docker-entrypoint-initdb.d:ro
 
   api:
     build:
@@ -42,8 +43,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=arpadb;Username=postgres;Password=postgres
-      Authentication__Authority: http://keycloak:8080/realms/arpa-realm
-      Authentication__Audience: account
+      Authentication__Authority: http://keycloak:8080/realms/arpa-realm      
       Authentication__RequireHttpsMetadata: "false"
     ports:
       - "5000:8080"

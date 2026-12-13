@@ -43,13 +43,16 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 "http://localhost:8080/realms/arpa-realm",
                 "http://keycloak:8080/realms/arpa-realm"
             ],
-            ValidateAudience = !string.IsNullOrWhiteSpace(jwtAudience),
+            ValidateAudience = false,
             ValidateLifetime = true,
         };
     });
 
 builder.Services.AddAuthorization();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
+});
 
 var app = builder.Build();
 
@@ -68,6 +71,7 @@ app.MapOpenApi();
 app.MapScalarApiReference(options =>
 {
     options.Title = "Arpa Backend Challenge API";
+    options.AddPreferredSecuritySchemes("Bearer");
 });
 
 app.UseAuthentication();

@@ -2,7 +2,7 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Copia apenas os .csproj primeiro para aproveitar cache de layers no restore
-COPY ["ArpaBackendChallenge.sln", "./"]
+COPY ["ArpaBackendChallenge.slnx", "./"]
 COPY ["src/ArpaBackendChallenge.Domain/ArpaBackendChallenge.Domain.csproj", "src/ArpaBackendChallenge.Domain/"]
 COPY ["src/ArpaBackendChallenge.Application/ArpaBackendChallenge.Application.csproj", "src/ArpaBackendChallenge.Application/"]
 COPY ["src/ArpaBackendChallenge.Infrastructure/ArpaBackendChallenge.Infrastructure.csproj", "src/ArpaBackendChallenge.Infrastructure/"]
