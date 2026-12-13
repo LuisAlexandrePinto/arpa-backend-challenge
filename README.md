@@ -116,3 +116,4 @@ dotnet test
 - **Caching & Optimistic Concurrency:** Add distributed caching (`IDistributedCache` / Redis) for read-heavy `GET` endpoints and concurrency tokens (`xmin` / `RowVersion`) to prevent lost updates during concurrent edits.
 - **Advanced Filtering, Sorting & Soft Delete:** Extend `GET /api/products` with filtering by `productTypeId`, price range, and tags, configurable sorting options, and soft-delete / audit history tracking.
 - **Observability, Health Checks & Rate Limiting:** Integrate OpenTelemetry tracing/metrics, structured logging (Serilog), `/health` endpoints for container orchestration, and ASP.NET Core rate limiting to protect public endpoints under high load.
+- **Central Package Management (`Directory.Packages.props`):** Centralize NuGet package versions at the solution root to simplify dependency upgrades across all projects.

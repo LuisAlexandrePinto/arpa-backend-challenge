@@ -38,6 +38,8 @@ public class UpdateProductValidator : AbstractValidator<UpdateProduct>
             .MaximumLength(2048);
         RuleFor(x => x.Tags)
             .NotNull();
+        RuleForEach(x => x.Tags)
+            .NotEmpty();
         RuleFor(x => x.ProductTypeId)            
             .GreaterThan(0);
     }
