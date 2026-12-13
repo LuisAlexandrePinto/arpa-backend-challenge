@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ArpaBackendChallenge.Application.Products.Commands;
 
+// Command payload for creating a new product.
 public record CreateProduct(
     string DisplayName,
     string CodeName,
@@ -15,6 +16,8 @@ public record CreateProduct(
     string Description,
     IReadOnlyList<string> Tags,
     int ProductTypeId) : IRequest<ProductResponse>;
+
+// Validates incoming request fields before reaching the command handler.
 public class CreateProductValidator : AbstractValidator<CreateProduct>
 {
     public CreateProductValidator()
@@ -40,6 +43,7 @@ public class CreateProductHandler(IApplicationDbContext context, TimeProvider ti
 {
     public async Task<ProductResponse> Handle(CreateProduct request, CancellationToken cancellationToken)
     {
+        // Verify that the referenced ProductType exists and fetch its DisplayName for the response DTO.
         var productType = await context.ProductTypes
             .AsNoTracking()
             .Where(x => x.Id == request.ProductTypeId)

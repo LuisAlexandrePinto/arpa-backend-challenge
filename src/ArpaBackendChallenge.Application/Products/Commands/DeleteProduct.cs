@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ArpaBackendChallenge.Application.Products.Commands;
 
+// Command to delete a product by its identifier.
 public record DeleteProduct(int Id) : IRequest;
 public class DeleteProductValidator : AbstractValidator<DeleteProduct>
 {

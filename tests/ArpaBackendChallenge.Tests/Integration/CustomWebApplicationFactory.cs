@@ -14,6 +14,7 @@ using Microsoft.Extensions.Options;
 
 namespace ArpaBackendChallenge.Tests.Integration;
 
+// Custom test server factory that swaps PostgreSQL and Keycloak for isolated in-memory providers.
 public class CustomWebApplicationFactory : WebApplicationFactory<Program>
 {
     private readonly string dbName = $"IntegrationTestDb_{Guid.NewGuid()}";
@@ -22,17 +23,20 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
     {
         builder.ConfigureServices(services =>
         {
+            // Remove real PostgreSQL DbContext registrations.
             services.RemoveAll<IDbContextOptionsConfiguration<AppDbContext>>();
             services.RemoveAll<DbContextOptions<AppDbContext>>();
             services.RemoveAll<AppDbContext>();
             services.RemoveAll<IApplicationDbContext>();
 
+            // Register an isolated EF Core In-Memory database for integration tests.
             services.AddDbContext<AppDbContext>(options =>
                 options.UseInMemoryDatabase(dbName));
                 
             services.AddScoped<IApplicationDbContext>(sp =>
                 sp.GetRequiredService<AppDbContext>());
 
+            // Replace external Keycloak JWT validation with a lightweight test authentication scheme.
             services.AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme = TestAuthHandler.SchemeName;
@@ -43,6 +47,7 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
     }
 }
 
+// Authenticates requests containing an Authorization header during integration tests.
 public class TestAuthHandler(
     IOptionsMonitor<AuthenticationSchemeOptions> options,
     ILoggerFactory logger,

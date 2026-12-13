@@ -1,5 +1,6 @@
 namespace ArpaBackendChallenge.Api.Contracts.Products;
 
+// Input contract for updating an existing product.
 public record UpdateProductRequest(
     string DisplayName,
     string CodeName,

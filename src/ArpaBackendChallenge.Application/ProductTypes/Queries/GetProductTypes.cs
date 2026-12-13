@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ArpaBackendChallenge.Application.ProductTypes.Queries;
 
+// Query to list all product types sorted alphabetically.
 public record GetProductTypes : IRequest<IReadOnlyList<ProductTypeResponse>>;
 
 public class GetProductTypesHandler(IApplicationDbContext context) : IRequestHandler<GetProductTypes, IReadOnlyList<ProductTypeResponse>>

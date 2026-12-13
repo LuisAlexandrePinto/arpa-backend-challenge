@@ -6,10 +6,12 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ArpaBackendChallenge.Api.Infrastructure;
 
+// Centralizes exception handling and maps errors to standardized ProblemDetails JSON responses.
 public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
     {
+        // Group FluentValidation errors by property name and return HTTP 400 ValidationProblemDetails.
         if(exception is ValidationException validationException)
         {
             var errors = validationException.Errors
@@ -31,7 +33,8 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
               await httpContext.Response.WriteAsJsonAsync(validationProblem, cancellationToken);
               return true;              
         }
-
+        
+        // Map domain, conflict, not-found, and JSON parsing exceptions to their corresponding HTTP status codes.
         var (statusCode, title, detail) = exception switch
         {
             NotFoundException notFound => (
@@ -59,7 +62,8 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
                 "An unexpected error occurred."
             )
         };
-        
+
+        // Log unexpected server errors while avoiding noise from expected 4xx client responses.
         if(statusCode == StatusCodes.Status500InternalServerError)
         {
             logger.LogError(exception, "Unhandled exception occurred.");

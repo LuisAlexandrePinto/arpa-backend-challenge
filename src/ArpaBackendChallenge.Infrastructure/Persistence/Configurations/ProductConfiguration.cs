@@ -2,8 +2,9 @@ using ArpaBackendChallenge.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace ArpaBackendChallenge.Infrastructure.Persistence.Configuration;
+namespace ArpaBackendChallenge.Infrastructure.Persistence.Configurations;
 
+// Configures database table schema, column constraints, and indexes for Product.
 public class ProductConfiguration : IEntityTypeConfiguration<Product>
 {
     public void Configure(EntityTypeBuilder<Product> builder)

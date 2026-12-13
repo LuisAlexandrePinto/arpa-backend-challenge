@@ -13,7 +13,9 @@ public class Product : AuditableEntitty
     public int ProductTypeId { get; private set; }
     public ProductType ProductType { get; private set; } = null!;    
     #endregion    
+    // Parameterless constructor required by Entity Framework Core.
     public Product() { }
+    
     public Product(string displayName,
                    string codeName,
                    decimal price,                   
@@ -26,6 +28,7 @@ public class Product : AuditableEntitty
         SetAuditOnCreate(creationTime);
     }
     #region Methods
+    // Updates the product's fields and refreshes LastUpdateDateTime.
     public void Update(string displayName,                   
                    string codeName,
                    decimal price,
@@ -37,6 +40,7 @@ public class Product : AuditableEntitty
         SetDetails(displayName, price, codeName, description, tags, productTypeId);
         SetAuditOnUpdate(creationTime);
     }
+    // Assigns values to Product fields but runs checks before and regulates string values.
     private void SetDetails(string displayName, decimal price, string codeName, string description, IEnumerable<string> tags, int productTypeId)
     {
         if(string.IsNullOrWhiteSpace(displayName) || displayName.Length > 512)
@@ -68,7 +72,8 @@ public class Product : AuditableEntitty
         {
             throw new DomainException("A valid ProductTypeId is required.");
         }
-
+        
+        // Trim leading/trailing spaces to keep stored values clean and consistent.
         DisplayName = displayName.Trim();
         Price = price;
         CodeName = codeName.Trim();

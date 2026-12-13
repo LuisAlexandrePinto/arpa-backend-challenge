@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ArpaBackendChallenge.Application.ProductTypes.Commands;
 
+// Command to delete a product type by ID.
 public record DeleteProductType(int Id) : IRequest;
 public class DeleteProductTypeValidator : AbstractValidator<DeleteProductType>
 {
@@ -21,6 +22,8 @@ public class DeleteProductTypeHandler(IApplicationDbContext context) : IRequestH
 {
     public async Task Handle(DeleteProductType request, CancellationToken cancellationToken)
     {
+
+        // Fetch the entity and check for linked products in a single database query.
         var productTypeItem = await context.ProductTypes
             .Where(p => p.Id == request.Id)
             .Select(p =>
@@ -31,7 +34,8 @@ public class DeleteProductTypeHandler(IApplicationDbContext context) : IRequestH
             })
             .FirstOrDefaultAsync(cancellationToken)
             ?? throw new NotFoundException(nameof(ProductType), request.Id);
-                
+
+        // Prevent deletion if any product still references this ProductType (returns 409 Conflict). 
         if (productTypeItem.HasProductsConnected)
         {
             throw new ConflictException($"ProductType with id '{request.Id}' cannot be deleted because it has associated products.");            

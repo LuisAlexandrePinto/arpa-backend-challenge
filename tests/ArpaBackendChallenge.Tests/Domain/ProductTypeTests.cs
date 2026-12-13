@@ -30,9 +30,12 @@ public class ProductTypeTests
     public void Update_ShouldModifyFieldsAndOnlyLastUpdateDateTime()
     {
         var created = new DateTimeOffset(2026, 05, 23, 10, 0, 0, TimeSpan.Zero);
-        var updated = created.AddHours(2);
+        var updated = created.AddHours(2);        
         var entity = new ProductType(" Cookies", " Chocolate cookies", created);
+        
+        // Verify CreationDateTime stays unchanged while LastUpdateDateTime reflects the update.
         entity.Update(" Chocolate Cookies", " Chocolate Chip cookies", updated);
+        
         Assert.Equal("Chocolate Cookies", entity.DisplayName);
         Assert.Equal("Chocolate Chip cookies", entity.CodeName);
         Assert.Equal(created, entity.CreationDateTime);

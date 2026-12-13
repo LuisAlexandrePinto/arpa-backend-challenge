@@ -6,8 +6,10 @@ using MediatR;
 
 namespace ArpaBackendChallenge.Application.ProductTypes.Commands;
 
+// Command payload for creating a new product type.
 public record CreateProductType(string DisplayName, string CodeName) : IRequest<ProductTypeResponse>;
 
+// Validates incoming fields before reaching the command handler.
 public class CreateProductTypeValidator : AbstractValidator<CreateProductType>
 {
     public CreateProductTypeValidator()

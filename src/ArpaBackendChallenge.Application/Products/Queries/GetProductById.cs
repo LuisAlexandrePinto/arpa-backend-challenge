@@ -8,7 +8,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ArpaBackendChallenge.Application.Products.Queries;
 
+// Query to retrieve a single product by ID.
 public record GetProductById(int Id) : IRequest<ProductResponse>; 
+
+// Guards against invalid id number.
 public class GetProductByIdValidator : AbstractValidator<GetProductById>
 {
     public GetProductByIdValidator()
@@ -21,6 +24,7 @@ public class GetProductByIdHandler(IApplicationDbContext context) : IRequestHand
 {
     public async Task<ProductResponse> Handle(GetProductById request, CancellationToken cancellationToken)
     {
+        // Project directly into ProductResponse without change tracking for read performance.
         var product = await context.Products
             .AsNoTracking()
             .Where(p => p.Id == request.Id)

@@ -8,6 +8,7 @@ namespace ArpaBackendChallenge.Application;
 
 public static class DependencyInjection
 {
+    // Registers MediatR handlers, FluentValidation validators, and the validation pipeline behavior.
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
         var assembly = Assembly.GetExecutingAssembly();
@@ -19,6 +20,7 @@ public static class DependencyInjection
             cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));            
         });
 
+        // Use System TimeProvider so timestamps can be easily mocked in unit tests.
         services.AddSingleton(TimeProvider.System);
         return services;
     }

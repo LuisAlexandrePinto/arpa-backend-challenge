@@ -10,6 +10,8 @@ public class ProductTests
     {
         var tags = new List<string>{"food", "sweets", "dryproducts"};
         var now = DateTimeOffset.UtcNow;
+
+        // Verify that valid inputs are accepted and leading/trailing spaces are trimmed.
         Product product = new(
             " Milka Chocolate Chip Cookies",
             " MKCKS-1000    ",

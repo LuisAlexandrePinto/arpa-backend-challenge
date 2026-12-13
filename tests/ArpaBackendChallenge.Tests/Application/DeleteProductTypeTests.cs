@@ -8,6 +8,7 @@ namespace ArpaBackendChallenge.Tests.Application;
 
 public class DeleteProductTypeTests
 {
+    // Creates an isolated in-memory database instance per test.
     private static AppDbContext CreateInMemoryContext()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
@@ -37,6 +38,7 @@ public class DeleteProductTypeTests
             now));
         await context.SaveChangesAsync();
 
+        // Attempting to delete a ProductType that still has linked products must throw ConflictException.
         var handler = new DeleteProductTypeHandler(context);
         await Assert.ThrowsAsync<ConflictException>(() =>
             handler.Handle(new DeleteProductType(productType.Id), CancellationToken.None));

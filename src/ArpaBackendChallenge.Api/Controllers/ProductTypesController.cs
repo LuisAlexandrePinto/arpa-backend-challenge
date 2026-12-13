@@ -13,6 +13,7 @@ namespace ArpaBackendChallenge.Api.Controllers
     [Produces("application/json")]
     public class ProductTypesController(ISender sender) : ControllerBase
     {
+        // Public endpoint: lists all product types sorted alphabetically.
         [HttpGet]
         [ProducesResponseType(typeof(IReadOnlyList<ProductTypeResponse>), StatusCodes.Status200OK)]
         public async Task<ActionResult<IReadOnlyList<ProductTypeResponse>>> GetAll(CancellationToken cancellationToken)
@@ -20,6 +21,8 @@ namespace ArpaBackendChallenge.Api.Controllers
             var result = await sender.Send(new GetProductTypes(), cancellationToken);
             return Ok(result);
         }
+        
+        // Public endpoint: retrieves a single product type by its ID.
         [HttpGet("{id:int}")]
         [ProducesResponseType(typeof(ProductTypeResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -28,6 +31,8 @@ namespace ArpaBackendChallenge.Api.Controllers
             var result = await sender.Send(new GetProductTypeById(id), cancellationToken);
             return Ok(result);
         }
+
+        // Protected endpoint: creates a new product type and returns 201 Created.        
         [Authorize]
         [HttpPost]
         [ProducesResponseType(typeof(ProductTypeResponse), StatusCodes.Status201Created)]
@@ -38,6 +43,8 @@ namespace ArpaBackendChallenge.Api.Controllers
             var created = await sender.Send(new CreateProductType(request.DisplayName, request.CodeName), cancellationToken);
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
+
+        // Protected endpoint: updates an existing product type by its ID.
         [Authorize]
         [HttpPut("{id:int}")]
         [ProducesResponseType(typeof(ProductTypeResponse), StatusCodes.Status200OK)]
@@ -49,6 +56,8 @@ namespace ArpaBackendChallenge.Api.Controllers
             var updated = await sender.Send(new UpdateProductType(id, request.DisplayName, request.CodeName), cancellationToken);
             return Ok(updated);
         }
+
+        // Protected endpoint: deletes a product type (returns 409 Conflict if products are associated with it).        
         [Authorize]
         [HttpDelete("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

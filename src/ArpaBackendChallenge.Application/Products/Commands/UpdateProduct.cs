@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ArpaBackendChallenge.Application.Products.Commands;
 
+// Command payload for updating an existing product.
 public record UpdateProduct(
     int Id,
     string DisplayName,
@@ -16,6 +17,8 @@ public record UpdateProduct(
     string Description,
     IReadOnlyList<string> Tags,
     int ProductTypeId) : IRequest<ProductResponse>;
+
+// Validates route and body parameters before executing the update.
 public class UpdateProductValidator : AbstractValidator<UpdateProduct>
 {
     public UpdateProductValidator()
@@ -43,10 +46,12 @@ public class UpdateProductHandler(IApplicationDbContext context, TimeProvider ti
 {
     public async Task<ProductResponse> Handle(UpdateProduct request, CancellationToken cancellationToken)
     {        
+        // Load the tracked entity so EF Core detects changes automatically.
         var product = await context.Products            
             .FirstOrDefaultAsync(x => x.Id == request.Id, cancellationToken)
             ?? throw new NotFoundException(nameof(Product), request.Id);
         
+        // Ensure the target ProductType exists before reassigning it.
         var productType = await context.ProductTypes
             .AsNoTracking()
             .Where(x => x.Id == request.ProductTypeId)

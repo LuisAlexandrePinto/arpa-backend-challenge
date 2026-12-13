@@ -8,7 +8,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ArpaBackendChallenge.Application.ProductTypes.Commands;
 
+// Command payload for updating an existing product type.
 public record UpdateProductType(int Id, string DisplayName, string CodeName) : IRequest<ProductTypeResponse>;
+
+// Validates route ID and updated string fields.
 public class UpdateProductTypeValidator : AbstractValidator<UpdateProductType>
 {
     public UpdateProductTypeValidator()
@@ -29,6 +32,8 @@ public class UpdateProductTypeHandler(IApplicationDbContext context, TimeProvide
 {
     public async Task<ProductTypeResponse> Handle(UpdateProductType request, CancellationToken cancellationToken)
     {
+
+        // Load the tracked entity so EF Core automatically persists modified properties.
         var productType = await context.ProductTypes
             .FirstOrDefaultAsync(x => x.Id == request.Id, cancellationToken) 
             ?? throw new NotFoundException(nameof(ProductType), request.Id);

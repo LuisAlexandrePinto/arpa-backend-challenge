@@ -4,6 +4,7 @@ using Microsoft.OpenApi;
 
 namespace ArpaBackendChallenge.Api.Infrastructure;
 
+// Configures the OpenAPI specification to support JWT Bearer authentication in the Scalar UI.
 public sealed class BearerSecuritySchemeTransformer(IAuthenticationSchemeProvider authenticationSchemeProvider) : IOpenApiDocumentTransformer
 {
     public async Task TransformAsync(OpenApiDocument document, OpenApiDocumentTransformerContext context, CancellationToken cancellationToken)
@@ -11,6 +12,7 @@ public sealed class BearerSecuritySchemeTransformer(IAuthenticationSchemeProvide
         var authenticationSchemes = await authenticationSchemeProvider.GetAllSchemesAsync();
         if(authenticationSchemes.Any(authScheme => authScheme.Name == "Bearer"))
         {
+            // Define the HTTP Bearer security scheme shown in Scalar's authentication panel.
             var requirements = new Dictionary<string, IOpenApiSecurityScheme>
             {
                 ["Bearer"] = new OpenApiSecurityScheme
@@ -26,7 +28,7 @@ public sealed class BearerSecuritySchemeTransformer(IAuthenticationSchemeProvide
             document.Components ??= new OpenApiComponents();
             document.Components.SecuritySchemes = requirements;
 
-            //Aplica o esquema Bearer aos endpoints protegidos no Scalar
+            // Attach the Bearer security requirement to OpenAPI operations so Scalar sends the Authorization header.
             foreach(var operation in document.Paths.Values.SelectMany(path => path.Operations?.Values.AsEnumerable() ?? []))
             {
                 operation.Security ??= [];

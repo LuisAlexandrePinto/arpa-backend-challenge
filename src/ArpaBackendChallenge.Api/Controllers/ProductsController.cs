@@ -6,7 +6,6 @@ using ArpaBackendChallenge.Application.Products.DTOs;
 using ArpaBackendChallenge.Application.Products.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ArpaBackendChallenge.Api.Controllers
@@ -16,6 +15,7 @@ namespace ArpaBackendChallenge.Api.Controllers
     [Produces("application/json")]
     public class ProductsController(ISender sender) : ControllerBase
     {
+        // Public endpoint: lists products with optional name filtering and pagination.
         [HttpGet]
         [ProducesResponseType(typeof(PaginatedList<ProductResponse>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -29,6 +29,7 @@ namespace ArpaBackendChallenge.Api.Controllers
             return Ok(result);
         }
 
+        // Public endpoint: retrieves a single product by its ID.
         [HttpGet("{id:int}")]
         [ProducesResponseType(typeof(ProductResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -38,6 +39,7 @@ namespace ArpaBackendChallenge.Api.Controllers
             return Ok(result);
         }
 
+        // Protected endpoint: creates a new product and returns 201 Created with its Location URI.
         [Authorize]
         [HttpPost]
         [ProducesResponseType(typeof(ProductResponse), StatusCodes.Status201Created)]
@@ -57,7 +59,8 @@ namespace ArpaBackendChallenge.Api.Controllers
 
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
-
+        
+        // Protected endpoint: updates an existing product by its ID.
         [Authorize]
         [HttpPut("{id:int}")]
         [ProducesResponseType(typeof(ProductResponse), StatusCodes.Status200OK)]
@@ -78,7 +81,8 @@ namespace ArpaBackendChallenge.Api.Controllers
 
             return Ok(updated);
         }
-
+        
+        // Protected endpoint: deletes a product by its ID and returns 204 No Content.
         [Authorize]
         [HttpDelete("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

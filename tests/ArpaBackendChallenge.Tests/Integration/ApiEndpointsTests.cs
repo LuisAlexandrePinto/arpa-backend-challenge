@@ -4,20 +4,21 @@ using System.Net.Http.Json;
 using ArpaBackendChallenge.Application.Common.Models;
 using ArpaBackendChallenge.Application.Products.DTOs;
 using ArpaBackendChallenge.Application.ProductTypes.DTOs;
-using ArpaBackendChallenge.Domain.Entities;
-using Microsoft.AspNetCore.Mvc;
 
 namespace ArpaBackendChallenge.Tests.Integration;
 
 public class ApiEndpointsTests(CustomWebApplicationFactory factory) : IClassFixture<CustomWebApplicationFactory>
 {
     private readonly HttpClient client = factory.CreateClient();
+
+    // Attaches a mock Bearer token header for protected endpoints.
     private void Authenticate() => client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "test-token");
     
     [Fact]
     public async Task CreateProductType_WithoutToken_ShouldReturn401Unauthorized()
     {
         client.DefaultRequestHeaders.Authorization = null;
+        
         var response = await client.PostAsJsonAsync("/api/product-types", new
         {
             displayName = "Clothes",
@@ -30,6 +31,8 @@ public class ApiEndpointsTests(CustomWebApplicationFactory factory) : IClassFixt
     public async Task CreateProductType_WithReadOnlyOrUnknownProperty_ShouldReturn400BadRequest()
     {
         Authenticate();
+
+        // Sending server-managed properties like 'id' must be rejected with 400 Bad Request.
         var response = await client.PostAsJsonAsync("/api/product-types", new
         {
             id = 99,

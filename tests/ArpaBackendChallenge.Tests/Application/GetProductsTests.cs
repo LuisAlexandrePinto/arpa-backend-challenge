@@ -30,6 +30,7 @@ public class GetProductsTests
         );
         await context.SaveChangesAsync();
 
+        // Query products matching "tenderloin" and verify pagination metadata and resolved ProductTypeName.
         var handler = new GetProductsHandler(context);
         var result = await handler.Handle(new GetProducts(Name: "tenderloin", PageNumber: 1, PageSize: 10), CancellationToken.None);
 
